@@ -1,4 +1,4 @@
-# QUY ƯỚC GIAO DIỆN TOÀN PROJECT (DESIGN SYSTEM) - v4.5.0
+# QUY ƯỚC GIAO DIỆN TOÀN PROJECT (DESIGN SYSTEM) - v4.6.0
 
 > Áp dụng cho MỌI website, tool, phần mềm desktop (Electron/C#/Python/C++), app trong hệ sinh thái.
 > Nguồn giá trị duy nhất: `tokens/design-tokens.json` (lớp nền chung), `tokens/products/<id>.json` (lớp bản sắc) và
@@ -8,6 +8,9 @@
 > Cấm hard-code màu/cỡ chữ/radius trong source code - chỉ dùng token.
 > Quy tắc khả năng truy cập đầy đủ: [`ACCESSIBILITY.md`](ACCESSIBILITY.md).
 > Logo, wordmark, favicon, icon ứng dụng: [`BRAND_ASSETS.md`](BRAND_ASSETS.md).
+> **Chọn mẫu giao diện với chủ dự án** (v4.6.0): agent hỏi bố cục/giao diện thì kèm MỘT tệp HTML tạm chứa mọi mẫu, lưu Downloads và tự mở
+> trình duyệt - [`AGENT_PROTOCOL.md`](AGENT_PROTOCOL.md) mục 6.5 điểm 4a, khung `templates/mau-giao-dien/khung.html`, công cụ
+> `scripts/mau-giao-dien.sh`. Tệp mẫu chép giá trị token vào CSS cho tự chứa; nó không phải mã sản phẩm nên không vi phạm điều cấm hard-code.
 
 ## 1. Hệ màu & chế độ nền
 
@@ -108,7 +111,7 @@ chủ dự án đã chốt tay (TsuMIND - `ECOSYSTEM_IDENTITY.md` mục 4.2; Tsu
 | `tsumind` | TsuMIND (tsumind.com) | 249 | `#4DAAFF` / `#046CB6` | cong | chuan | quang-sang | Exo 2 | Chivo Mono |
 | `guard` | Tsu Guard | 273 | `#8BA0FE` / `#4E5ECC` | cong-cu | sac | cham-luoi | Be Vietnam Pro | Chivo Mono |
 | `files` | TsuFiles | 293 | `#A970FF` / `#7C3AED` | cong-cu | mem | quy-dao | Lexend | Chivo Mono |
-| `tmylink` | Tsu Tmy LINK | 87 | `#B6A47B` / `#786740` | tai-lieu | chuan | song-cheo | Inter | Chivo Mono |
+| `tmylink` | Tsu Tmy LINK | 7 | `#CA98A1` / `#8A5D66` | tai-lieu | chuan | song-cheo | Inter | Chivo Mono |
 | `lotus` | Lotus Share | 320 | `#E47DFB` / `#A03BB6` | trinh-dien | tron | canh-sen | Quicksand | JetBrains Mono |
 
 Chọn sắc độ khi logo không tự quyết được (ghi trong `seed.note` của từng tệp): TsuContact (bạc hà trùng TsuDisk),

@@ -48,6 +48,7 @@ chuyên đề. Bản đồ đầy đủ: [`docs/00-INDEX.md`](docs/00-INDEX.md).
 | **Đăng nhập, đăng ký, xác minh tài khoản** | [`docs/AUTH_AND_ACCOUNT.md`](docs/AUTH_AND_ACCOUNT.md) |
 | **Đăng nhập bằng mã QR (chéo thiết bị)** | [`docs/CROSS_DEVICE_LOGIN.md`](docs/CROSS_DEVICE_LOGIN.md) |
 | Giao diện, token, component | [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md) |
+| **Hỏi chủ dự án chọn giao diện/bố cục**: một tệp HTML chứa MỌI mẫu, lưu Downloads + tự mở trình duyệt | [`docs/AGENT_PROTOCOL.md`](docs/AGENT_PROTOCOL.md) mục 6.5 điểm 4a, `scripts/mau-giao-dien.sh` |
 | Bảng bản ghi, bộ chọn số bản ghi | [`docs/DATA_TABLE.md`](docs/DATA_TABLE.md) |
 | Logo, favicon, icon ứng dụng | [`docs/BRAND_ASSETS.md`](docs/BRAND_ASSETS.md) |
 | **Sổ tay thương hiệu TsuMIND**: màu, phông, vùng an toàn, điều cấm | [`docs/BRAND_GUIDELINES.md`](docs/BRAND_GUIDELINES.md) |
@@ -63,7 +64,7 @@ chuyên đề. Bản đồ đầy đủ: [`docs/00-INDEX.md`](docs/00-INDEX.md).
 | Cài đặt bằng lệnh (winget, Scoop, APT/RPM, Homebrew) | [`docs/PACKAGING.md`](docs/PACKAGING.md) |
 | **Cài không bị chặn**: cửa hàng, ký mã, chống báo nhầm | [`docs/DISTRIBUTION_TRUST.md`](docs/DISTRIBUTION_TRUST.md) |
 | **Apple (iOS, iPadOS, macOS)**: CI/CD từ Ubuntu, ký, TestFlight, bí mật `APPLE_*` | [`docs/APPLE_CICD.md`](docs/APPLE_CICD.md) |
-| **Chính sách sản phẩm**: ngôn ngữ/giao diện theo hệ thống, KHÔNG quảng cáo, Pro + Ủng hộ, huy hiệu, iOS, website có hình/video, **dữ liệu chỉ ở thiết bị - không đồng bộ đám mây** | [`docs/PRODUCT_POLICY.md`](docs/PRODUCT_POLICY.md) |
+| **Chính sách sản phẩm**: **chỉ tiếng Việt** (ADR-0021), giao diện theo hệ thống, KHÔNG quảng cáo, Pro + Ủng hộ, huy hiệu, iOS, website có hình/video, **dữ liệu chỉ ở thiết bị - không đồng bộ đám mây** | [`docs/PRODUCT_POLICY.md`](docs/PRODUCT_POLICY.md) |
 | **Toàn vẹn ứng dụng**: bản kê có chữ ký, **bắt buộc cập nhật bản mới nhất (modal khoá)**, **cập nhật một chạm**, làm rối mã PRIVATE | [`docs/APP_INTEGRITY.md`](docs/APP_INTEGRITY.md) |
 | **Vị trí cài đặt + dữ liệu**: cài theo người dùng, `TsuMIND\<Sp>`, cấm Documents/OneDrive | [`docs/INSTALL_LOCATIONS.md`](docs/INSTALL_LOCATIONS.md) |
 | **Trạm điều hành + cổng xác thực tập trung**: `console.` sau Cloudflare Access, `id.` cho đăng nhập, website công khai CHỈ ĐỌC, website sản phẩm không có trang quản trị riêng | [`docs/CONTROL_PLANE.md`](docs/CONTROL_PLANE.md) |
@@ -99,14 +100,34 @@ chuyên đề. Bản đồ đầy đủ: [`docs/00-INDEX.md`](docs/00-INDEX.md).
   và cách xử lý (`XD`), đổi hợp đồng dùng chung (`HD`), lỗi ở repo khác (`LO`) ⇒ phiếu ở repo nhận + tin nhắn. Chỉ nhắn mà không
   có phiếu = chưa gửi. Chi tiết: `docs/AGENT_PROTOCOL.md` mục 7.2, mẫu `docs/templates/PHIEU_TRAO_DOI.md`, `PHIEU_WEBSITE_CHINH.md`.
 
+- **Sản phẩm chỉ tiếng Việt + tốc độ là tiêu chí ưu tiên** (từ `v13.37.0`, [ADR-0021](docs/adr/0021-chi-tieng-viet-uu-tien-toc-do.md),
+  chủ dự án 04/12/2026): mọi sản phẩm chỉ làm **tiếng Việt** (một tệp chuỗi `vi`, không dò ngôn ngữ hệ thống, không `hreflang`); bản đã phát
+  hành có vi/en gỡ EN ở lần phát hành kế (fork giữ bản dịch upstream). Có người dùng ổn định (ADR-0021 mục 3.3) thì agent gợi ý Phase
+  `⏰ Thêm ngôn ngữ`. Tiêu chí chọn phương án: bảo mật > đúng đắn > **tốc độ xây dựng** > ...; tốc độ chỉ cắt lãng phí, không bỏ cổng
+  bảo mật/test/nghiệm thu. Chi tiết: `docs/PRODUCT_POLICY.md` mục 1, `docs/AGENT_PROTOCOL.md` mục 6.5.
+
 - **Tự chọn phương án tối ưu** (từ `v13.17.0`, [ADR-0018](docs/adr/0018-agent-tu-chon-phuong-an-toi-uu.md), chủ dự án 03/12/2026): mọi
   agent tự chọn và làm phương án chuyên nghiệp, hiện đại, mạnh mẽ, tối ưu nhất mà không hỏi lại; CHỈ hỏi chủ dự án về **giao diện/bố
   cục** người dùng thấy và **lựa chọn quan trọng** (tốn tiền, pháp lý, hạ bảo mật, không đảo ngược được, phạm vi sản phẩm, công khai
-  lần đầu, đảo quyết định đã chốt). Tự quyết thì ghi một dòng lý do. Rào chắn máy (bí mật, khoá ký, hook, nhóm DỪNG) không đổi.
+  lần đầu, đảo quyết định đã chốt). Tự quyết thì ghi một dòng lý do. Rào chắn máy (bí mật, khoá ký, hook) không đổi.
   Chi tiết: `docs/AGENT_PROTOCOL.md` mục 6.5.
 - **Sự cố ⇒ tự khắc phục + ghi nhận + phiếu** (từ `v13.18.0`): mọi sự cố/vấn đề/xung đột dù nhỏ khi làm task/Phase ⇒ tự sửa và kiểm
   chứng, ghi AKB + dòng STATE, lập phiếu `LO`/`XD`/`KN`/`HD` (`tsu-phieu moi`) khi bên thứ hai cần biết; vướng rào chắn thì ghi `[OWNER]`
   rồi làm tiếp. Chi tiết: `docs/AGENT_PROTOCOL.md` mục 6.6.
+
+- **Tự duyệt và tự gộp mọi PR của máy** (chủ dự án 04/12/2026, từ `v13.35.0`, [ADR-0020](docs/adr/0020-agent-tu-duyet-gop-ca-lan-c.md)):
+  kể cả cổng kiểm, cổng bản quyền, workflow, cấu hình ký (làn C, thêm rà độc lập bằng subagent opus), qua `duyet-pr.py --gop`. PR của tài
+  khoản không đăng nhập trên máy ⇒ không duyệt, không gộp, báo chủ dự án ngay. Không `--admin`/bypass.
+  **Từ `v13.46.0`** ([ADR-0024](docs/adr/0024-toan-quyen-agent-giu-4-rao-chan.md), chủ dự án 05/12/2026): kể cả giấy phép/NOTICE/dòng bản
+  quyền/cổng bản quyền/kênh ủng hộ (làn C, hết "chờ chủ dự án") và PR Dependabot kể cả MAJOR. Chỉ giữ 4 rào chắn: bí mật, khoá ký/updater,
+  không vượt ruleset + CI xanh, cảnh báo bảo mật sửa rồi mới đóng (báo nhầm thì đóng kèm lý do).
+
+- **Bị chặn ⇒ phiếu** (chủ dự án 04/12/2026, từ `v13.34.0`): việc mình cần mà không tự làm được (repo, quyền, phiên khác) ⇒ ngay trong
+  phiên tạo phiếu `XD` ở repo làm được + tin nhắn; ghi chú trong tệp của mình không thay được phiếu. Chi tiết: `docs/AGENT_PROTOCOL.md` mục 7.2 điểm 8.
+
+- **Dọn bản build và tệp lỗi thời** (chủ dự án 04/12/2026, từ `v13.32.0`): mọi lập trình viên/agent `MUST` xoá worktree, bản build, tệp và thư
+  mục không còn phục vụ dự án đang làm, sau khi gộp, sau phát hành và cuối mỗi Phase, để ổ đĩa máy không đầy. `MUST NOT` dùng
+  `git clean -fdx` (xoá cả bí mật). Xoá gì, giữ gì: [`docs/DISK_AND_WSL_SAFETY.md`](docs/DISK_AND_WSL_SAFETY.md) mục 6.
 
 - **ƯU TIÊN: tên TsuMIND + tên miền `https://tsumind.com`** (chủ dự án 04/12/2026, từ `v13.27.0`): mọi lập trình viên/agent `MUST` dùng
   TsuMIND và `tsumind.com` cho mọi nội dung, liên kết, siêu dữ liệu; gặp `TsuDEV`/`tsudev.com` trong phần đang làm thì đổi ngay. Repo còn tên
@@ -228,7 +249,7 @@ này.** Đây là quy tắc mức `MUST`, không phải khuyến nghị.
   theo thói quen huấn luyện; ở hệ sinh thái này, thói quen đó `MUST` bị ghi đè.
   Nghi ngờ thì gõ `-`.
 
-**Ba ngoại lệ, chỉ ba:**
+**Bốn ngoại lệ, chỉ bốn:**
 
 1. **File migration đã áp dụng là bất biến** - không sửa kể cả gạch ngang trong
    comment, vì sửa làm lệch checksum của công cụ di trú.
@@ -251,8 +272,16 @@ này.** Đây là quy tắc mức `MUST`, không phải khuyến nghị.
    - Cổng kiểm in **LƯU Ý** kèm số dòng được miễn mỗi lần chạy, để ngoại lệ không
      bao giờ trở nên vô hình. Kiểm thử: `scripts/test-upstream-exempt.sh`.
    - Repo không phải fork `MUST NOT` tạo file này.
+4. **Bó Sigstore do công cụ sinh** (từ `v13.44.1`, phiếu XD-0011): tệp `*.sigstore.json`
+   do `cosign sign-blob --bundle` sinh (bắt buộc công bố theo
+   [`docs/DISTRIBUTION_TRUST.md`](docs/DISTRIBUTION_TRUST.md) mục 2.1 điểm 5) chứa
+   checkpoint Rekor dạng "signed note", dòng chữ ký bắt đầu bằng gạch dài và thuộc
+   dữ liệu đã ký - sửa là bó hỏng. Cổng kiểm chỉ miễn khi tệp đúng đuôi
+   `.sigstore.json`, là JSON hợp lệ có `mediaType` `application/vnd.dev.sigstore.bundle`,
+   và gạch dài chỉ nằm trong `checkpoint.envelope`; in **LƯU Ý** số bó được miễn. `MUST NOT` tự viết hay sửa tay tệp này.
+   Kiểm thử: `scripts/test-sigstore-exempt.sh`.
 
-Ngoài ba ca trên, không có ngoại lệ nào khác. Comment trong mã **không** là
+Ngoài bốn ca trên, không có ngoại lệ nào khác. Comment trong mã **không** là
 ngoại lệ: agent đọc comment cũng đọc `-` tốt như đọc bất kỳ ký tự nào khác, nên
 lý do "dùng em-dash cho agent dễ đọc" không đứng vững.
 

@@ -5,9 +5,9 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
-- [ ] Phase TM9d: deploy key đã tạo lại 07/12; còn kiểm bước `git push` của excavator (checkout v7) ở lượt đầu có bản mới
-- [ ] Phase RQ1: cảnh báo Scorecard #1, #6 chờ ruleset ADR-0011 (phiên điều phối); hồ sơ OpenSSF (HH1)
-- [ ] Phase TM9c: chờ `contact.tsumind.com`, `sound.tsumind.com` (04/12/2026 19:15: chưa có DNS)
+- [ ] Phase TM9d: deploy key đã tạo lại 07/12; còn kiểm bước `git push` của excavator (checkout v7) ở lượt đầu có bản mới (07/12 23:30: chưa có lượt nào có bản mới sau run 47864646013)
+- [ ] Phase RQ1: cảnh báo Scorecard #1, #6 chờ ruleset ADR-0011 (phiên điều phối; 07/12 repo vẫn 3 ruleset cũ, ruleset org không đọc được vì token thiếu `admin:org`)
+- [ ] Phase TM9c: chờ `contact.tsumind.com`, `sound.tsumind.com` (07/12/2026 23:30: vẫn chưa có DNS)
 
 ## Đang thực hiện
 
@@ -15,6 +15,8 @@
 | --- | --- | --- |
 
 ## Đã hoàn thành (mới nhất trên cùng)
+
+- 07/12/2026 - Đồng bộ bộ quy ước v13.52.0 (ADR-0026, mẫu quyền). Cổng 5d vẫn LƯU Ý: chỉ lệch `setup-node` (repo 7.2.0 qua Dependabot, mẫu 7.1.0) - chờ bộ quy ước xử lý phiếu LO-0022 (còn MỞ), không hạ phiên bản ở repo.
 
 - 07/12/2026 - Chủ dự án ủy quyền: tạo deploy key ghi mới (id 172410528) + đặt lại secret `BOT_DEPLOY_KEY` (environment `bot`), khoá tạm đã huỷ; excavator chạy tay xanh (run 47864646013, checkout SSH đạt, không có bản mới). Gộp Dependabot #58 (setup-node 7.2.0) làn C.
 

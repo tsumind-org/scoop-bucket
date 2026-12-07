@@ -38,6 +38,7 @@ Tiêu chí nghiệm thu: CI `ci` xanh, excavator xanh, cổng tên đạt, catal
 - [x] PR nâng cấp riêng #42 (xếp chồng trên #40): checkout v7.0.1, scorecard-action v2.6.0, codeql upload-sarif; SHA khớp tag, đã rà thay đổi phá vỡ
 - [x] Đóng Dependabot #37 (chủ dự án cho phép 04/12/2026)
 - [x] 👤 Chủ sở hữu duyệt #40 rồi #42 - cả hai đã gộp 04/12/2026 (#42: `14b6379`); excavator xanh, không có bản mới (run 47332829872)
+- [ ] 👤 Chủ dự án tạo lại deploy key ghi + secret `BOT_DEPLOY_KEY` (khoá công khai bị gỡ khỏi repo, excavator đỏ từ 05/12; xem STATE)
 - [ ] Sau lượt excavator cập nhật thật đầu tiên trên main: kiểm bước `git push` với checkout v7 (secret `bot` chỉ có trên main)
 
 ## Phase RQ1 - Cảnh báo bảo mật trên GitHub (phiếu RQ1)

@@ -5,8 +5,7 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
-- [ ] 👤 [OWNER] Excavator ĐỎ từ 05/12 (5 lượt, run 47777220841): deploy key của `BOT_DEPLOY_KEY` đã bị gỡ khỏi repo (`GET /repos/tsumind-org/scoop-bucket/keys` rỗng; secret environment `bot` còn, cập nhật 28/11) ⇒ `Permission denied (publickey)`. Chủ dự án: `ssh-keygen -t ed25519 -N '' -f <tạm>`; thêm khoá công khai làm deploy key **cho phép ghi** ở repo; đặt khoá bí mật vào secret `BOT_DEPLOY_KEY` của environment `bot` (`gh secret set BOT_DEPLOY_KEY --env bot --repo tsumind-org/scoop-bucket < <tạm>`), xoá tệp tạm; rồi chạy tay excavator. AKB ISS-20261207-2226-0023
-- [ ] Phase TM9d: sau khi có deploy key, kiểm bước `git push` của excavator (checkout v7) ở lượt đầu có bản mới
+- [ ] Phase TM9d: deploy key đã tạo lại 07/12; còn kiểm bước `git push` của excavator (checkout v7) ở lượt đầu có bản mới
 - [ ] Phase RQ1: cảnh báo Scorecard #1, #6 chờ ruleset ADR-0011 (phiên điều phối); hồ sơ OpenSSF (HH1)
 - [ ] Phase TM9c: chờ `contact.tsumind.com`, `sound.tsumind.com` (04/12/2026 19:15: chưa có DNS)
 
@@ -16,6 +15,8 @@
 | --- | --- | --- |
 
 ## Đã hoàn thành (mới nhất trên cùng)
+
+- 07/12/2026 - Chủ dự án ủy quyền: tạo deploy key ghi mới (id 172410528) + đặt lại secret `BOT_DEPLOY_KEY` (environment `bot`), khoá tạm đã huỷ; excavator chạy tay xanh (run 47864646013, checkout SSH đạt, không có bản mới). Gộp Dependabot #58 (setup-node 7.2.0) làn C.
 
 - 07/12/2026 - Phiếu HD-0025/HD-0035/HD-0055: đồng bộ bộ quy ước v13.51.0 (PR #59), nâng cổng bản quyền bản chuẩn 13.46.1 + đoạn thi hành B.1b ADR-0024 (PR #60, làn C, rà độc lập opus đạt, `duyet-pr.py` tự chạy lại cổng rồi gộp). Không còn dòng bản quyền `TsuDEV` cần đổi (LICENSE/NOTICE đã TsuMIND). Phiếu LO-0022 gửi bộ quy ước (mẫu cổng lệch ADR-0024, setup-node). Phase TM9b xong.
 

@@ -4,7 +4,7 @@
 - **Loại**: HD - đổi hợp đồng dùng chung
 - **Từ**: tsumind-standards (phiên điều phối) - **Đến**: scoop-bucket
 - **Thời điểm**: 06/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: HOÀN THÀNH
 - **Ưu tiên / hạn**: vừa - làm trong phiên kế của repo
 
 ## 1. Bối cảnh
@@ -34,5 +34,5 @@ Lưu ý: nếu `duyet-pr.py` trên máy vẫn thoát 3 với làn bản quyền 
 
 ## 4. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
+- **Đã làm**: v13.51.0 (PR #59); gỡ ghi chú "chờ chủ dự án" trong PLAN; B.1b + 2 workflow cổng theo mẫu (PR #60, cổng 5d hết lệch); dòng bản quyền: `git grep` chỉ còn dữ liệu test của cổng (giữ), LICENSE/NOTICE đã TsuMIND; không có dòng KN-0028 cần sửa. Dependabot #58 đi làn C.
+- **Ngày**: 07/12/2026

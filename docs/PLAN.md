@@ -17,12 +17,13 @@ Kế hoạch theo Phase (AGENT_PROTOCOL.md mục 4.3). Nguồn việc: phiếu t
 
 Tiêu chí nghiệm thu: CI `ci` xanh, excavator xanh, cổng tên đạt, catalog.json khớp bucket.
 
-## Phase TM9b - Phần thuộc cổng `Bảo vệ bản quyền` (chờ chủ sở hữu duyệt)
+## Phase TM9b - Phần thuộc cổng `Bảo vệ bản quyền` (làn C ADR-0024)
 
 - [x] PR #40 (đã gộp 04/12/2026, `2357ebe`): bật `check-naming` (STRICT, LEGACY=full) trong `ci.yml`; `excavator.yml` đổi tên bot `tsumind-bot` + chú thích;
       `scorecard.yml`, `bao-ve-ban-quyen.yml` chú thích tên mới; `bao-ve-ban-quyen-tu-kiem.yml` thêm `workflow_dispatch`
-- [ ] Cùng PR: liên kết `TRADEMARKS.md` mới (README dòng 43, AGENTS.md dòng 9), AGENTS.md dòng 13, `NOTICE` tên TsuMIND
-      (đã gộp trong PR #40; `NOTICE` đã gộp trong PR #50 - mục này XONG; giữ ô trống vì cổng bản quyền chặn sửa dòng trên; phiếu HD-0009)
+- [x] Cùng PR: liên kết `TRADEMARKS.md` mới (README dòng 43, AGENTS.md dòng 9), AGENTS.md dòng 13, `NOTICE` tên TsuMIND
+      (đã gộp trong PR #40; `NOTICE` đã gộp trong PR #50 - mục này XONG; phiếu HD-0009)
+- [x] Nâng cổng + đoạn thi hành B.1b theo bộ quy ước 13.46.1 (ADR-0024, phiếu HD-0035/HD-0055) - PR làn C, test 27/27
 - [x] Nâng cổng bản quyền theo `.standards/templates/ban-quyen/` (thêm `doi_ten_duoc_phep`) - PR riêng, chủ dự án duyệt
       (PR #52 gộp 04/12/2026 `c420792` sau khi `nguyentrangtinhsu` duyệt; test 27/27; giữ `workflow_dispatch` - phiếu LO-0012 gửi bộ quy ước)
 - [x] Sau khi gộp: gỡ các dòng tương ứng khỏi `allowlist-legacy.txt`
@@ -32,7 +33,7 @@ Tiêu chí nghiệm thu: CI `ci` xanh, excavator xanh, cổng tên đạt, catal
 - [ ] `contact.tsumind.com`, `sound.tsumind.com` trả 200 (repo tsucontact, sound-db dựng) ⇒ đổi `homepage`, gỡ allowlist
 - [ ] Bản phát hành mới của tsucwico/tsufiles đổi tên tệp sang tên mới ⇒ excavator tự nhận (regex nhận cả hai), gỡ allowlist
 
-## Phase TM9d - Dependabot #37 (MAJOR, chờ chủ dự án)
+## Phase TM9d - Dependabot #37 (MAJOR)
 
 - [x] PR nâng cấp riêng #42 (xếp chồng trên #40): checkout v7.0.1, scorecard-action v2.6.0, codeql upload-sarif; SHA khớp tag, đã rà thay đổi phá vỡ
 - [x] Đóng Dependabot #37 (chủ dự án cho phép 04/12/2026)

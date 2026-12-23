@@ -10,7 +10,7 @@ official release file; a scheduled workflow checks new releases and test-install
 security: [SECURITY.md](SECURITY.md)._
 
 ```powershell
-scoop bucket add tsumind https://github.com/tsumind-org/scoop-bucket
+scoop bucket add tsumind https://tsumind.com/git/scoop-bucket
 scoop install tsumind/tsutramon
 ```
 

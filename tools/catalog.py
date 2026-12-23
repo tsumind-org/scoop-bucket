@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 GOC = Path(__file__).resolve().parent.parent
-BUCKET = "https://github.com/tsumind-org/scoop-bucket"
+BUCKET = "https://tsumind.com/git/scoop-bucket"  # chuyển hướng 307 về kho này (PACKAGING.md mục 8)
 TEN = re.compile(r"[a-z][a-z0-9-]+")
 # Gia tri lay tu Release (tag, ma bam) di vao manifest va catalog.json ma website doc: chi nhan khuon an toan,
 # sai thi dung (excavator chay tep nay truoc khi cai thu va day len main) - phieu KN-0019, LO-0009.

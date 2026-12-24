@@ -50,7 +50,11 @@ ly_do_nhay_cam() {
   esac
   case "$lb" in
     codeowners) echo "quyền duyệt (CODEOWNERS)"; return ;;
-    license*|notice*|copying*|authors*) echo "bản quyền"; return ;;
+    # Tên gốc đúng bằng license/notice/... hoặc tệp khoá giấy phép: luôn nhạy cảm dù đuôi gì.
+    license.*|notice.*|copying.*|authors.*|*license*key*) echo "bản quyền"; return ;;
+    # Mã nguồn tên License*/Notice* (LicenseStore.cs) không phải văn bản bản quyền (LO-0014); `;;&` để vẫn xét các nhóm sau (ký, phát hành).
+    license*|notice*|copying*|authors*)
+      [[ "$lb" =~ \.(cs|ts|tsx|dart|rs|xaml|kt)$ ]] || { echo "bản quyền"; return; } ;;&
     .gitleaks*|dependabot.yml|dependabot.yaml) echo "cấu hình cổng"; return ;;
     wrangler.toml|wrangler.json|wrangler.jsonc|tauri.conf.json*|forkconfig.h|key.properties) echo "deploy/updater/ký"; return ;;
     *.keystore|*.jks|*.pfx|*.p12|*.snk|*.pem|*.pub|*.asc|*.gpg|*.cer|*.crt|*.key) echo "khoá/chứng thư"; return ;;
@@ -132,7 +136,7 @@ if [[ "${1:-}" == --pr ]]; then
   done <<<"$du_lieu"
   (( nc )) || { echo "kiem-tai-khoan-may: PR #$so không có commit nào đọc được - fail-closed." >&2; exit 2; }
   if (( email_tron )); then
-    echo "GỢI Ý: email commit không gắn tài khoản GitHub - nếu commit do máy tạo, đặt \`git config user.email <id>+<login>@users.noreply.github.com\` của tài khoản agent rồi tạo lại commit (LO-0020); KHÔNG nới rào chắn."
+    echo "GỢI Ý: email commit không gắn tài khoản GitHub - nếu commit do máy tạo, đặt \`git config user.email <id>+<login>@users.noreply.github.com\` của tài khoản nguoi-duyet (ADR-0032) rồi tạo lại commit (LO-0020); KHÔNG nới rào chắn."
   fi
   if (( ngoai )); then
     echo "kiem-tai-khoan-may: PR #$so là PR NGOÀI MÁY - KHÔNG Approve/gộp/deploy, báo chủ dự án NGAY kèm gợi ý (AGENT_PROTOCOL 6.3.1)."

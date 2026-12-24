@@ -33,4 +33,7 @@ Ranh giới: dữ liệu từ Release của repo sản phẩm (tag, tên tệp, 
    - *Maintained*: Scorecard cho 0 điểm với mọi repo dưới 90 ngày tuổi; không sửa được bằng mã.
    - *CII-Best-Practices*: repo chưa có hồ sơ OpenSSF Best Practices. Việc lập hồ sơ theo dõi ở phiếu HH1 và `docs/PLAN.md`.
 
+Deploy key của bot excavator đẩy thẳng `main` không qua PR (chủ dự án duyệt 24/12/2026). Bù lại: khoá chỉ ở environment `bot` (chỉ nhánh `main`), chỉ
+job `day-len-main` giữ, job này không chạy mã tải về và chỉ đổi được phiên bản, mã băm theo hướng tăng (`tools/cap_nhat.py`).
+
 Không đóng *Code-Review* và *Branch-Protection*: hai cảnh báo này sửa bằng ruleset ADR-0011 do phiên điều phối áp.

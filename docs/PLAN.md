@@ -31,7 +31,7 @@ Tiêu chí nghiệm thu: CI `ci` xanh, excavator xanh, cổng tên đạt, catal
 ## Phase TM9c - Host chưa có bản tsumind.com
 
 - [ ] `contact.tsumind.com`, `sound.tsumind.com` trả 200 (repo tsucontact, sound-db dựng) ⇒ đổi `homepage`, gỡ allowlist
-- [ ] Bản phát hành mới của tsucwico/tsufiles đổi tên tệp sang tên mới ⇒ excavator tự nhận (regex nhận cả hai), gỡ allowlist
+- [ ] Bản phát hành mới của tsucwico/tsufiles đổi tên tệp sang tên mới ⇒ nâng bằng PR (excavator bỏ qua gói đổi cả tên tệp và báo đỏ), gỡ allowlist
 
 ## Phase TM9d - Dependabot #37 (MAJOR)
 

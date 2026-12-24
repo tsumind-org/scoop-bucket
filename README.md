@@ -21,6 +21,7 @@ scoop install tsumind/tsutramon
 | `tsuswico` | [TsuSwico](https://swico.tsumind.com) - kiểm tra bản quyền Windows/Office, cấu hình máy (lệnh `tsuswico`, `swico`) | `scoop install tsumind/tsuswico` |
 | `tsucwico` | [TsuCwico](https://cwico.tsumind.com) - rà quét và gỡ bỏ phần mềm Windows chuyên sâu, bản dòng lệnh (lệnh `cwico`) | `scoop install tsumind/tsucwico` |
 | `tsucontact` | TsuContact - chuyển danh bạ CSV sang vCard (.vcf), ngoại tuyến (lệnh `tsucontact`) | `scoop install tsumind/tsucontact` |
+| `tsuguard` | [Tsu Guard](https://guard.tsumind.com) - báo khi bí mật sắp rời máy qua commit, push, prompt AI; Windows và WSL (lệnh `tsuguard`) | `scoop install tsumind/tsuguard` |
 | `tsudisk` | [TsuDisk](https://disk.tsumind.com) - quản lý phân vùng ổ cứng, mở rộng ổ C: an toàn (lệnh `tsudisk`, `tsudisk-gui`) | `scoop install tsumind/tsudisk` |
 | `lotus-share` | [Lotus Share](https://lotus.tsumind.com) - gửi tệp trong mạng nội bộ, không cần Internet | `scoop install tsumind/lotus-share` |
 | `sound-db` | Sound Db - máy đo âm thanh: mức dB (IEC 61672-1), phổ FFT, dải octave | `scoop install tsumind/sound-db` |

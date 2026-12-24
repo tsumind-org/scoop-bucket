@@ -7,7 +7,9 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
-- [ ] Phase TM9d: deploy key đã tạo lại 07/12; còn kiểm bước `git push` của excavator (checkout v7) ở lượt đầu có bản mới (07/12 23:30: chưa có lượt nào có bản mới sau run 47864646013)
+- [ ] Phase TM9d: deploy key mất lần nữa (đỏ từ 08/12), tạo lại 24/12/2026 (id 174376635, chủ dự án uỷ quyền), checkout SSH đạt. Bot vẫn chưa đẩy được:
+      ruleset "Bao ve main - bat buoc PR" không miễn DeployKey (run 51621206254, GH013). Chờ chủ dự án quyết thêm ngoại lệ; tới lúc đó nâng gói qua PR.
+      Khoá mất nhiều khả năng vì `gh` đăng nhập lại: GitHub xoá deploy key khi token OAuth đã tạo nó bị thu hồi. Bền hơn: tạo khoá trên web
 - [ ] Phase RQ1: cảnh báo Scorecard #1, #6 chờ ruleset ADR-0011 (phiên điều phối; 07/12 repo vẫn 3 ruleset cũ, ruleset org không đọc được vì token thiếu `admin:org`)
 - [ ] Phase TM9c: chờ `contact.tsumind.com`, `sound.tsumind.com` (07/12/2026 23:30: vẫn chưa có DNS)
 

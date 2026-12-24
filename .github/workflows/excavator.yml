@@ -3,7 +3,8 @@ on:
   schedule:
     - cron: '17 */6 * * *'
   workflow_dispatch:
-# GITHUB_TOKEN chỉ đọc: đẩy lên main bằng deploy key BOT_DEPLOY_KEY (environment `bot`) ở bước checkout.
+# GITHUB_TOKEN chỉ đọc. Hai job: `cap-nhat` chạy mã tải từ mạng (Scoop, gói cài thử) nên KHÔNG có khoá, chỉ chuyển ra phiên bản và mã băm;
+# `day-len-main` giữ deploy key, tự áp hai giá trị đó vào manifest (tools/cap_nhat.py), không chạy mã tải về.
 permissions:
   contents: read
 concurrency: excavator
@@ -11,19 +12,18 @@ jobs:
   cap-nhat:
     name: Cap nhat manifest theo Release moi
     runs-on: windows-latest
-    # Đẩy lên main bằng deploy key (secret BOT_DEPLOY_KEY của environment `bot`, CHỈ nhánh main dùng được) -
-    # ngoại lệ DUY NHẤT của required check `Bảo vệ bản quyền` (ruleset bypass actor = DeployKey). Workflow
-    # chạy từ nhánh PR không lấy được secret của environment này. Chưa có key ⇒ checkout dùng GITHUB_TOKEN
-    # như cũ (giai đoạn chuyển tiếp). Thiết lập: tsumind docs/ban-quyen.md mục 6.
-    environment: bot
+    outputs:
+      cap_nhat: ${{ steps.thu.outputs.cap_nhat }}
+      bo_qua: ${{ steps.thu.outputs.bo_qua }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ssh-key: ${{ secrets.BOT_DEPLOY_KEY }}
+          persist-credentials: false
       - name: Cai Scoop
         shell: pwsh
         run: iex "& {$(irm get.scoop.sh)} -RunAsAdmin"
-      - name: checkver -Update, cai thu, day len main
+      - name: checkver -Update, cai thu
+        id: thu
         shell: pwsh
         env:
           # Scoop đọc token ở SCOOP_GH_TOKEN (không phải GITHUB_TOKEN). Thiếu token thì API GitHub giới hạn 60
@@ -38,11 +38,11 @@ jobs:
           if ($ra -match 'rate limit exceeded|\(403\)|is not valid') { throw 'checkver loi API GitHub - khong ket luan duoc' }
           $doi = git status --porcelain bucket
           if (-not $doi) { Write-Host 'Khong co ban moi'; exit 0 }
-          # Lọc version/hash/url lấy từ Release TRƯỚC khi cài thử (phiếu LO-0009): sai khuôn thì dừng, không cài, không đẩy.
-          python tools/catalog.py
-          if ($LASTEXITCODE) { throw 'sinh catalog.json that bai' }
-          foreach ($dong in $doi) {
-            $tep = ($dong -split '\s+')[-1]
+          # Lọc version/hash/url lấy từ Release TRƯỚC khi cài thử (phiếu LO-0009): gói sai khuôn thì bỏ qua, không cài, không đẩy.
+          $capNhat, $boQua = python tools/cap_nhat.py xuat
+          if ($LASTEXITCODE) { throw 'du lieu tu Release sai khuon' }
+          foreach ($goi in ($capNhat | ConvertFrom-Json)) {
+            $tep = "bucket\$($goi.ten).json"
             scoop install (Resolve-Path $tep).Path
             if ($LASTEXITCODE) { throw "cai thu $tep that bai - khong day len" }
             # Gỡ thử: Windows đôi khi còn khóa lối tắt vừa tạo ("being used by another process") - thử lại, và
@@ -53,8 +53,42 @@ jobs:
               Start-Sleep -Seconds 5
             }
           }
+          "cap_nhat=$capNhat" >> $env:GITHUB_OUTPUT
+          "bo_qua=$boQua" >> $env:GITHUB_OUTPUT
+
+  day-len-main:
+    name: Day len main
+    needs: cap-nhat
+    if: needs.cap-nhat.outputs.cap_nhat != '' && needs.cap-nhat.outputs.cap_nhat != '[]'
+    runs-on: ubuntu-24.04
+    # BOT_DEPLOY_KEY nằm ở environment `bot`, CHỈ nhánh main dùng được: workflow từ nhánh PR không lấy được. Hai ruleset `Bao ve ban quyen`
+    # và `Bao ve main - bat buoc PR` chỉ được miễn cho deploy key, không ai khác; vẫn không force-push, không xoá được main.
+    environment: bot
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ssh-key: ${{ secrets.BOT_DEPLOY_KEY }}
+      - name: Ap phien ban va ma bam, day len main
+        env:
+          CAP_NHAT: ${{ needs.cap-nhat.outputs.cap_nhat }}
+        run: |
+          set -euo pipefail
+          python3 tools/cap_nhat.py ap
           git config user.name 'tsumind-bot'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add bucket catalog.json
           git commit -m "chore(bucket): cap nhat theo Release moi"
           git push
+
+  bao-goi-bo-qua:
+    name: Bao goi can nang bang PR
+    needs: [cap-nhat, day-len-main]
+    if: always() && needs.cap-nhat.outputs.bo_qua != ''
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Do de nguoi ta thay
+        env:
+          BO_QUA: ${{ needs.cap-nhat.outputs.bo_qua }}
+        run: |
+          printf 'Checkver doi truong khac ngoai phien ban va ma bam, can nang bang PR: %s\n' "$BO_QUA"
+          exit 1

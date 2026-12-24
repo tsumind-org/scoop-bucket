@@ -16,7 +16,7 @@ scoop install tsumind/tsutramon
 
 | Gói | Sản phẩm | Lệnh |
 | --- | --- | --- |
-| `tsutramon` | [TsuTramon](https://tramon.tsumind.com) - tốc độ mạng, CPU, RAM trên thanh tác vụ (x64, x86, ARM64) | `scoop install tsumind/tsutramon` |
+| `tsutramon` | [TsuTramon](https://tramon.tsumind.com) - tốc độ mạng, CPU, RAM trên thanh tác vụ (x64) | `scoop install tsumind/tsutramon` |
 | `tsufiles` | [TsuFiles](https://files.tsumind.com) - chuyển đổi tệp ngoại tuyến 260+ định dạng (lệnh `tsufiles`) | `scoop install tsumind/tsufiles` |
 | `tsuswico` | [TsuSwico](https://swico.tsumind.com) - kiểm tra bản quyền Windows/Office, cấu hình máy (lệnh `tsuswico`, `swico`) | `scoop install tsumind/tsuswico` |
 | `tsucwico` | [TsuCwico](https://cwico.tsumind.com) - rà quét và gỡ bỏ phần mềm Windows chuyên sâu, bản dòng lệnh (lệnh `cwico`) | `scoop install tsumind/tsucwico` |

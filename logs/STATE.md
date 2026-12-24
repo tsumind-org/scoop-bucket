@@ -8,7 +8,8 @@
 ## Hàng đợi task (làm từ trên xuống)
 
 - [ ] Phase TM9d: deploy key mất lần nữa (đỏ từ 08/12), tạo lại 24/12/2026 (id 174376635, chủ dự án uỷ quyền), checkout SSH đạt. Bot vẫn chưa đẩy được:
-      ruleset "Bao ve main - bat buoc PR" không miễn DeployKey (run 51621206254, GH013). Chờ chủ dự án quyết thêm ngoại lệ; tới lúc đó nâng gói qua PR.
+      ruleset "Bao ve main - bat buoc PR" không miễn DeployKey (run 51621206254, GH013). Chủ dự án đồng ý thêm ngoại lệ 24/12/2026 (tự chạy lệnh, ADR-0014 2.3);
+      excavator tách job giữ khoá khỏi máy cài thử (`tools/cap_nhat.py`).
       Khoá mất nhiều khả năng vì `gh` đăng nhập lại: GitHub xoá deploy key khi token OAuth đã tạo nó bị thu hồi. Bền hơn: tạo khoá trên web
 - [ ] Phase RQ1: cảnh báo Scorecard #1, #6 chờ ruleset ADR-0011 (phiên điều phối; 07/12 repo vẫn 3 ruleset cũ, ruleset org không đọc được vì token thiếu `admin:org`)
 - [ ] Phase TM9c: chờ `contact.tsumind.com`, `sound.tsumind.com` (07/12/2026 23:30: vẫn chưa có DNS)

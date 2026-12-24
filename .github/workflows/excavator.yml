@@ -14,6 +14,7 @@ jobs:
     runs-on: windows-latest
     outputs:
       cap_nhat: ${{ steps.thu.outputs.cap_nhat }}
+      bo_qua: ${{ steps.thu.outputs.bo_qua }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -37,11 +38,11 @@ jobs:
           if ($ra -match 'rate limit exceeded|\(403\)|is not valid') { throw 'checkver loi API GitHub - khong ket luan duoc' }
           $doi = git status --porcelain bucket
           if (-not $doi) { Write-Host 'Khong co ban moi'; exit 0 }
-          # Lọc version/hash/url lấy từ Release TRƯỚC khi cài thử (phiếu LO-0009): sai khuôn thì dừng, không cài, không đẩy.
-          $capNhat = python tools/cap_nhat.py xuat
+          # Lọc version/hash/url lấy từ Release TRƯỚC khi cài thử (phiếu LO-0009): gói sai khuôn thì bỏ qua, không cài, không đẩy.
+          $capNhat, $boQua = python tools/cap_nhat.py xuat
           if ($LASTEXITCODE) { throw 'du lieu tu Release sai khuon' }
-          foreach ($dong in $doi) {
-            $tep = ($dong -split '\s+')[-1]
+          foreach ($goi in ($capNhat | ConvertFrom-Json)) {
+            $tep = "bucket\$($goi.ten).json"
             scoop install (Resolve-Path $tep).Path
             if ($LASTEXITCODE) { throw "cai thu $tep that bai - khong day len" }
             # Gỡ thử: Windows đôi khi còn khóa lối tắt vừa tạo ("being used by another process") - thử lại, và
@@ -53,14 +54,15 @@ jobs:
             }
           }
           "cap_nhat=$capNhat" >> $env:GITHUB_OUTPUT
+          "bo_qua=$boQua" >> $env:GITHUB_OUTPUT
 
   day-len-main:
     name: Day len main
     needs: cap-nhat
     if: needs.cap-nhat.outputs.cap_nhat != '' && needs.cap-nhat.outputs.cap_nhat != '[]'
     runs-on: ubuntu-24.04
-    # BOT_DEPLOY_KEY nằm ở environment `bot`, CHỈ nhánh main dùng được: workflow từ nhánh PR không lấy được. Deploy key là ngoại lệ DUY NHẤT của
-    # hai ruleset `Bao ve ban quyen` và `Bao ve main - bat buoc PR`; vẫn không force-push, không xoá được main.
+    # BOT_DEPLOY_KEY nằm ở environment `bot`, CHỈ nhánh main dùng được: workflow từ nhánh PR không lấy được. Hai ruleset `Bao ve ban quyen`
+    # và `Bao ve main - bat buoc PR` chỉ được miễn cho deploy key, không ai khác; vẫn không force-push, không xoá được main.
     environment: bot
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -77,3 +79,16 @@ jobs:
           git add bucket catalog.json
           git commit -m "chore(bucket): cap nhat theo Release moi"
           git push
+
+  bao-goi-bo-qua:
+    name: Bao goi can nang bang PR
+    needs: [cap-nhat, day-len-main]
+    if: always() && needs.cap-nhat.outputs.bo_qua != ''
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Do de nguoi ta thay
+        env:
+          BO_QUA: ${{ needs.cap-nhat.outputs.bo_qua }}
+        run: |
+          printf 'Checkver doi truong khac ngoai phien ban va ma bam, can nang bang PR: %s\n' "$BO_QUA"
+          exit 1

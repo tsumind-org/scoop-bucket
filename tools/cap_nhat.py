@@ -4,13 +4,14 @@
 May cai thu chay ma tai tu mang, nen may giu khoa chi nhan so phien ban va ma bam roi tu ap vao manifest tren main:
 moi truong khac (lenh cai, script, url sang kho khac) khong the doi theo duong nay.
 
-  python3 tools/cap_nhat.py xuat               # in JSON; loi neu checkver doi gi ngoai phien ban va ma bam
+  python3 tools/cap_nhat.py xuat   # dong 1: JSON cac goi nang duoc; dong 2: ten goi bo qua (checkver doi truong khac), nang bang PR
   CAP_NHAT='<JSON>' python3 tools/cap_nhat.py ap   # ap vao bucket/ va sinh lai catalog.json
 """
 from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -25,6 +26,10 @@ def ds_bam(m: dict) -> list[str]:
     return out
 
 
+def so(phien_ban: str) -> list[int]:
+    return [int(x) for x in re.findall(r"[0-9]+", phien_ban)]
+
+
 def ap_vao(van_ban: str, moi: dict) -> str:
     """Van ban manifest sau khi doi phien ban va ma bam; dung neu du lieu sai khuon hoac manifest da doi."""
     if set(moi) != {"ten", "tu", "den", "hash"} or not isinstance(moi["ten"], str) or not catalog.TEN.fullmatch(moi["ten"]):
@@ -32,9 +37,11 @@ def ap_vao(van_ban: str, moi: dict) -> str:
     ten, tu, den, bam = moi["ten"], moi["tu"], moi["den"], moi["hash"]
     cu = json.loads(van_ban)
     if cu["version"] != tu:
-        sys.exit(f"{ten}: main dang o {cu['version']}, khong phai {tu}")
+        sys.exit(f"{ten}: main dang o {cu['version']}, khong phai {tu!r}")
     if not isinstance(den, str) or not catalog.PHIEN_BAN.fullmatch(den):
         sys.exit(f"{ten}: version sai khuon: {den!r}")
+    if so(den) <= so(tu):
+        sys.exit(f"{ten}: {den} khong moi hon {tu}")
     bam_cu = ds_bam(cu)
     if not isinstance(bam, list) or len(bam) != len(bam_cu) or not all(isinstance(h, str) and catalog.MA_BAM.fullmatch(h) for h in bam):
         sys.exit(f"{ten}: ma bam sai khuon")
@@ -45,18 +52,22 @@ def ap_vao(van_ban: str, moi: dict) -> str:
     return ra
 
 
-def xuat() -> list[dict]:
-    out = []
+def xuat() -> tuple[list[dict], list[str]]:
+    out, bo_qua = [], []
     for f in sorted((catalog.GOC / "bucket").glob("*.json")):
         goc = subprocess.run(["git", "show", f"HEAD:bucket/{f.name}"], cwd=catalog.GOC, capture_output=True, check=True).stdout.decode("utf-8")
         cu, nay = json.loads(goc), json.loads(f.read_text(encoding="utf-8"))
         if cu == nay:
             continue
         moi = {"ten": f.stem, "tu": cu["version"], "den": nay["version"], "hash": ds_bam(nay)}
-        if json.loads(ap_vao(goc, moi)) != nay:
-            sys.exit(f"{f.stem}: checkver doi ca truong khac ngoai phien ban va ma bam - nang bang PR")
-        out.append(moi)
-    return out
+        try:
+            if json.loads(ap_vao(goc, moi)) != nay:
+                sys.exit(f"{f.stem}: checkver doi ca truong khac ngoai phien ban va ma bam")
+            out.append(moi)
+        except SystemExit as e:  # mot goi la khong duoc chan cac goi con lai
+            print(f"bo qua {e}", file=sys.stderr)
+            bo_qua.append(f.stem)
+    return out, bo_qua
 
 
 def ap(ds: list) -> None:
@@ -73,7 +84,9 @@ def ap(ds: list) -> None:
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["xuat"]:
-        print(json.dumps(xuat()))
+        nang, bo_qua = xuat()
+        print(json.dumps(nang))
+        print(" ".join(bo_qua))
     elif sys.argv[1:] == ["ap"]:
         ap(json.loads(os.environ["CAP_NHAT"]))
     else:

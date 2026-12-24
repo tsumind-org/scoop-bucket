@@ -3,6 +3,8 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `.standards/docs/AGENT_PROTOCOL.md`. Kế hoạch: `docs/PLAN.md`.
 
+> 24/12/2026: thêm gói `tsuguard` 26.12.2401 (HD-0258), giải nén từ bộ cài NSIS; bản kế có gói portable thì đổi `url`.
+
 ## Hàng đợi task (làm từ trên xuống)
 
 - [ ] Phase TM9d: deploy key đã tạo lại 07/12; còn kiểm bước `git push` của excavator (checkout v7) ở lượt đầu có bản mới (07/12 23:30: chưa có lượt nào có bản mới sau run 47864646013)

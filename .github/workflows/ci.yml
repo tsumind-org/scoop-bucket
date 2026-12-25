@@ -26,6 +26,18 @@ jobs:
           NAMING_STRICT: '1'
         run: bash .standards/scripts/check-naming.sh
 
+  quy-uoc:
+    name: Quy uoc (check-standards)
+    runs-on: ubuntu-24.04
+    permissions: { contents: read, pull-requests: read }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { fetch-depth: 0, persist-credentials: false }
+      - run: ./scripts/check-standards.sh
+        env:
+          GH_TOKEN: ${{ github.token }} # doc tieu de, mo ta PR (cong dau vet)
+      - run: ./scripts/sync-standards.sh --check
+
   cai-thu:
     name: Cai thu that moi goi
     runs-on: windows-latest

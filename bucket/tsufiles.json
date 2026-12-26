@@ -4,7 +4,7 @@
     "homepage": "https://files.tsumind.com",
     "license": "MIT",
     "url": "https://github.com/tsumind-org/tsufiles/releases/download/v26.12.2601/tsufiles_26.12.2601_windows-x64-portable.zip",
-    "hash": "",
+    "hash": "b483397fe3754f829de5b26ac74ef28885f490c6a537064a208677c922499a19",
     "bin": [
         [
             "tsufiles-cli.exe",

@@ -24,7 +24,7 @@ scoop install tsumind/tsutramon
 | `tsuguard` | [Tsu Guard](https://guard.tsumind.com) - báo khi bí mật sắp rời máy qua commit, push, prompt AI; Windows và WSL (lệnh `tsuguard`) | `scoop install tsumind/tsuguard` |
 | `tsudisk` | [TsuDisk](https://disk.tsumind.com) - quản lý phân vùng ổ cứng, mở rộng ổ C: an toàn (lệnh `tsudisk`, `tsudisk-gui`) | `scoop install tsumind/tsudisk` |
 | `lotus-share` | [Lotus Share](https://lotus.tsumind.com) - gửi tệp trong mạng nội bộ, không cần Internet | `scoop install tsumind/lotus-share` |
-| `sound-db` | Sound Db - máy đo âm thanh: mức dB (IEC 61672-1), phổ FFT, dải octave | `scoop install tsumind/sound-db` |
+| `sound-db` | Sound dB - máy đo âm thanh: mức dB (IEC 61672-1), phổ FFT, dải octave | `scoop install tsumind/sound-db` |
 | `tsutmylink` | [Tsu Tmy LINK](https://tmylink.tsumind.com) - danh bạ, sổ văn bản, nhắc việc cho đơn vị, dữ liệu mã hoá trên thiết bị (lệnh `tmylink`) | `scoop install tsumind/tsutmylink` |
 
 Cập nhật: `scoop update *`. Gỡ: `scoop uninstall <gói>`.
